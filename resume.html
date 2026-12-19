@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreeyash — Resume (Data Science)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #059669;
+      --border: #cbd5e1;
+      --bg: #eef2f6;
+      --sheet: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+      padding: 2rem 1rem 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); color: #ffffff; }
+
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--sheet);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2.3rem 2.5rem;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Header */
+    .r-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    .r-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .r-tagline {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .r-contact {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .r-contact a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--subtle);
+    }
+
+    /* Sections */
+    .r-section {
+      margin-bottom: 1.18rem;
+    }
+
+    .r-section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .summary {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .entry {
+      margin-bottom: 0.82rem;
+    }
+
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.28rem;
+    }
+
+    ul {
+      padding-left: 1.15rem;
+      font-size: 0.825rem;
+      color: #334155;
+    }
+
+    li { margin-bottom: 0.24rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.35rem 1rem;
+      font-size: 0.825rem;
+    }
+
+    .skills-grid dt {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .skills-grid dd {
+      color: #334155;
+    }
+
+    .inline-meta {
+      font-size: 0.81rem;
+      color: #334155;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 1.4rem; }
+      .r-contact { text-align: left; }
+      .skills-grid { grid-template-columns: 1fr; gap: 0.1rem; }
+      .skills-grid dd { margin-bottom: 0.45rem; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 11mm 12mm; }
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet {
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      a { text-decoration: none; border: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">&larr; Back to Portfolio</a>
+    <div style="display:flex;gap:0.5rem">
+      <button class="btn btn-primary" type="button" onclick="window.print()">Download / Print PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <header class="r-header">
+      <div>
+        <h1 class="r-name">Shreeyash</h1>
+        <div class="r-tagline">B.Tech Data Science Student · Machine Learning, XAI &amp; Agentic AI</div>
+      </div>
+      <div class="r-contact">
+        <div>India (Open to Remote &amp; Relocation)</div>
+        <div><a href="mailto:shreeyash.datascience@gmail.com">shreeyash.datascience@gmail.com</a></div>
+        <div>
+          <a href="https://github.com/shreeyash-ds">github.com/shreeyash-ds</a> &nbsp;|&nbsp;
+          <a href="https://linkedin.com/in/shreeyash-ds">linkedin.com/in/shreeyash-ds</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="r-section">
+      <h2 class="r-section-title">Summary</h2>
+      <p class="summary">
+        Analytical B.Tech Data Science undergraduate with hands-on experience designing leak-free ML pipelines, combining tabular gradient boosting with temporal deep learning, calibrating probabilities, and building explainable multi-agent AI applications using FastAPI and Streamlit. Passionate about rigorous statistical evaluation and reproducible software engineering.
+      </p>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-section-title">Education</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Bachelor of Technology (B.Tech) in Data Science &amp; Engineering</span>
+          <span class="entry-date">2023 &ndash; 2027 (Expected)</span>
+        </div>
+        <div class="entry-sub">Your University Name, India &nbsp;|&nbsp; CGPA: 8.8 / 10.0 (Customize)</div>
+        <div class="inline-meta">
+          <strong>Relevant Coursework:</strong> Machine Learning, Deep Learning, Probability &amp; Statistics, Linear Algebra, Data Structures &amp; Algorithms, DBMS &amp; SQL, Natural Language Processing, Big Data Analytics.
+        </div>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-section-title">Technical Skills</h2>
+      <dl class="skills-grid">
+        <dt>Languages</dt>
+        <dd>Python, SQL (PostgreSQL/SQLite), C++, HTML/CSS/JavaScript</dd>
+        <dt>ML &amp; Deep Learning</dt>
+        <dd>XGBoost, LightGBM, CatBoost, Scikit-Learn, PyTorch, Keras 3 (LSTM, RNN, 1D CNN), Prophet, Optuna</dd>
+        <dt>Data Science &amp; Stats</dt>
+        <dd>Pandas, NumPy, SciPy, Statsmodels, Feature Engineering, Cross-Validation, Calibration (ECE, Brier)</dd>
+        <dt>XAI &amp; Agentic AI</dt>
+        <dd>LangGraph, TreeSHAP, Integrated Gradients, Occlusion Sensitivity, FAISS, SentenceTransformers, RAG</dd>
+        <dt>Engineering &amp; Viz</dt>
+        <dd>FastAPI, Uvicorn, Streamlit, Plotly, Matplotlib, Docker, Pytest, ReportLab, Git/GitHub</dd>
+      </dl>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-section-title">Key Projects</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Agentic AI-Assisted ICU Mortality Risk Prediction (Flagship Capstone)</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">Python, XGBoost, Keras 3/PyTorch, LangGraph, TreeSHAP, Integrated Gradients, FastAPI, Streamlit</div>
+        <ul>
+          <li>Built a reproducible 9-phase ML pipeline on PhysioNet CinC 2012 (n=12,000 ICU stays), engineering 504 tabular features and 48&times;74 hourly temporal tensors with IQR fences and patient-level splits.</li>
+          <li>Benchmarked XGBoost (AUROC 0.90121), LSTM (0.87878), Simple RNN (0.87744), and 1D CNN (0.87318); logit-space stacking achieved <strong>0.90296 AUROC</strong>, <strong>0.62524 AUPRC</strong>, <strong>0.59329 F1</strong>, and <strong>0.01840 ECE</strong> on exploratory Phase 5 test evaluation (academic, non-clinical prototype).</li>
+          <li>Engineered a deterministic 4-agent LangGraph StateGraph (Data Quality fail-closed gate, Prediction, Explanation via TreeSHAP/32-step IG/Occlusion, and self-verifying Report Agent) deployed via decoupled FastAPI backend (~1.66 MB payload) and 7-page Streamlit/Plotly UI with pytest suites.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Multi-Horizon Retail Demand Forecaster</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">LightGBM, Prophet, Pandas, Time Series CV, Streamlit</div>
+        <ul>
+          <li>Developed rolling-origin demand forecasts across SKU-store hierarchies using lag, calendar, and holiday features, cutting WAPE to 11.4% and adding an interactive safety-stock simulator.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">FinDoc Citation-Grounded RAG Assistant</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">FAISS, BM25, SentenceTransformers, FastAPI</div>
+        <ul>
+          <li>Implemented hybrid dense-sparse retrieval over financial filings (Recall@5: 0.91) with strict page/chunk provenance checks to curb unsupported claims.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Customer Churn &amp; Uplift Modeler</span>
+          <span class="entry-date">2025</span>
+        </div>
+        <div class="entry-sub">CatBoost, Optuna, SHAP, Scikit-Learn</div>
+        <ul>
+          <li>Trained calibrated retention models (PR-AUC: 0.78) paired with SHAP cohort drivers and profit-curve budget targeting simulations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-section-title">Experience &amp; Leadership</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Data Science Intern (Sample — Customize)</span>
+          <span class="entry-date">Summer 2026</span>
+        </div>
+        <div class="entry-sub">Analytics &amp; Decision Intelligence Team · Remote</div>
+        <ul>
+          <li>Automated SQL + Python data quality and ETL checks, cutting weekly stakeholder reporting prep time by ~40%.</li>
+          <li>Built cross-validated baseline models and presented calibration and error analyses to guide product decisions.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Peer Mentor — University Data Science Society</span>
+          <span class="entry-date">2025 &ndash; 2026</span>
+        </div>
+        <div class="entry-sub">Python, SQL &amp; Machine Learning Workshops</div>
+        <ul>
+          <li>Mentored 60+ undergraduates on Pandas wrangling, leak-free validation, Git workflows, and Plotly storytelling.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-section" style="margin-bottom:0">
+      <h2 class="r-section-title">Certifications &amp; Achievements</h2>
+      <ul class="inline-meta">
+        <li><strong>Machine Learning &amp; Deep Learning Specializations</strong> — DeepLearning.AI / Coursera (2025, Sample)</li>
+        <li><strong>SQL (Intermediate) &amp; Python Badges</strong> — HackerRank (2024, Sample)</li>
+        <li><strong>Campus Data-thon Finalist</strong> — Top 5 in Predictive Modeling Track (2025, Sample)</li>
+      </ul>
+    </section>
+  </article>
+</body>
+</html>

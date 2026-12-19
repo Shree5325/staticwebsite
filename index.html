@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreeyash — Data Science Student &amp; ML Portfolio</title>
+  <meta name="description" content="Portfolio and resume of Shreeyash, a B.Tech Data Science student specializing in Machine Learning, Deep Learning, Explainable AI, and Agentic Systems." />
+  <meta name="theme-color" content="#080b11" />
+
+  <!-- Preconnect Google Fonts (graceful system fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='32' fill='%2303150e'%3ES.%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Background Visual Layers -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Shreeyash Home">
+        <span class="brand-mark">S.</span>
+        <span>Shreeyash</span>
+        <span class="brand-sub">B.Tech · Data Science</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#flagship">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark mode">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="resume.html" class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Resume
+        </a>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#flagship">Flagship Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills &amp; Stack</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <a href="resume.html">Open Printable Resume &rarr;</a>
+  </div>
+
+  <main id="top">
+    <!-- ======================================================================
+         Hero Section
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Open to Data Science &amp; ML Roles · Class of 2027
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I&rsquo;m Shreeyash.<br />
+            I turn complex data into
+            <span class="gradient-text">calibrated, explainable AI.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Undergraduate <strong>B.Tech Data Science</strong> student focused on
+            <strong>tabular &amp; temporal deep learning</strong>,
+            <strong>explainable AI (XAI)</strong>, deterministic
+            <strong>agentic workflows</strong>, and deploying reproducible ML
+            systems that hold up under rigorous statistical evaluation.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#flagship" class="btn btn-primary">
+              Explore Flagship Research
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="resume.html" class="btn btn-secondary">
+              View One-Page Resume
+            </a>
+            <button type="button" class="btn btn-ghost" onclick="window.print()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Print PDF
+            </button>
+          </div>
+
+          <div class="hero-socials">
+            <a class="social-chip" href="https://github.com/shreeyash-ds" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+              GitHub
+            </a>
+            <a class="social-chip" href="https://linkedin.com/in/shreeyash-ds" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+              </svg>
+              LinkedIn
+            </a>
+            <button type="button" class="social-chip" id="copy-email-hero" data-email="shreeyash.datascience@gmail.com">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Model Telemetry Card -->
+        <aside class="hero-card" aria-label="Flagship model benchmark snapshot">
+          <div class="telemetry-header">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="telemetry-tag">icu_stack_ensemble.eval</span>
+          </div>
+
+          <div class="hero-roc-wrap">
+            <div class="hero-roc-top">
+              <span class="hero-roc-title">ROC Curve · Stacking vs Baseline</span>
+              <span class="hero-roc-score">AUROC 0.903</span>
+            </div>
+            <svg class="roc-svg" viewBox="0 0 320 155" role="img" aria-label="Illustrative ROC curve comparing Stack LogReg Logit ensemble (AUROC 0.903) and LSTM baseline (AUROC 0.879) against random chance">
+              <defs>
+                <linearGradient id="rocFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Gridlines -->
+              <g stroke="rgba(148,163,184,0.16)" stroke-width="1">
+                <line x1="28" y1="15" x2="305" y2="15"/>
+                <line x1="28" y1="53" x2="305" y2="53"/>
+                <line x1="28" y1="91" x2="305" y2="91"/>
+                <line x1="28" y1="130" x2="305" y2="130"/>
+                <line x1="28" y1="15" x2="28" y2="130"/>
+                <line x1="120" y1="15" x2="120" y2="130"/>
+                <line x1="212" y1="15" x2="212" y2="130"/>
+                <line x1="305" y1="15" x2="305" y2="130"/>
+              </g>
+              <!-- Random diagonal -->
+              <line x1="28" y1="130" x2="305" y2="15" stroke="rgba(148,163,184,0.4)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <!-- Area under ensemble curve -->
+              <path d="M28,130 C44,58 72,30 120,23 C175,16 240,15 305,15 L305,130 Z" fill="url(#rocFill)"/>
+              <!-- LSTM curve -->
+              <path class="roc-line-anim-delay" d="M28,130 C52,70 86,42 138,31 C195,21 250,17 305,15" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+              <!-- Stack ensemble curve -->
+              <path class="roc-line-anim" d="M28,130 C44,58 72,30 120,23 C175,16 240,15 305,15" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Axis labels -->
+              <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(148,163,184,0.8)">
+                <text x="166" y="147" text-anchor="middle">False Positive Rate</text>
+                <text x="12" y="75" text-anchor="middle" transform="rotate(-90 12 75)">TPR</text>
+                <text x="200" y="34" fill="#34d399">Stack (0.903)</text>
+                <text x="206" y="50" fill="#38bdf8">LSTM (0.879)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="telemetry-kpis">
+            <div class="kpi-box">
+              <div class="kpi-label">Ensemble AUPRC</div>
+              <div class="kpi-value emerald">0.625</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Calibration (ECE)</div>
+              <div class="kpi-value sky">0.0184</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Tabular Features</div>
+              <div class="kpi-value">504</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">LangGraph Agents</div>
+              <div class="kpi-value">4-Node</div>
+            </div>
+          </div>
+
+          <div class="telemetry-footer">
+            <span class="live-badge"><span class="pulse-dot" style="width:6px;height:6px" aria-hidden="true"></span> Verified Metrics</span>
+            <span>PhysioNet CinC 2012 · n=2,400</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Highlight Metrics Strip
+         ====================================================================== -->
+    <section class="metrics-strip" aria-label="Portfolio highlights">
+      <div class="container">
+        <div class="metrics-grid reveal">
+          <div class="metric-item">
+            <span class="metric-num" data-count="0.903" data-decimals="3">0.903</span>
+            <span class="metric-label">Peak Stacking AUROC (ICU Study)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num" data-count="6" data-suffix="+">6+</span>
+            <span class="metric-label">End-to-End ML &amp; Data Projects</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num" data-count="12" data-suffix="K">12K</span>
+            <span class="metric-label">Longitudinal ICU Stays Modeled</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num" data-count="504" data-suffix="">504</span>
+            <span class="metric-label">Engineered Clinical Features</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         About Section
+         ====================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Curious statistician, disciplined ML engineer.</h2>
+          <p class="section-desc">Bridging mathematical modeling, trustworthy AI research, and production-grade software engineering.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card about-prose reveal">
+            <p>
+              I&rsquo;m <strong>Shreeyash</strong>, an undergraduate student pursuing a
+              <strong>B.Tech in Data Science</strong>. I love working at the intersection
+              of messy real-world datasets, calibrated predictive modeling, and clean
+              software architecture&mdash;building pipelines that don&rsquo;t just hit high
+              benchmark scores in a notebook, but remain <strong>auditable, reproducible, and interpretable</strong>.
+            </p>
+            <p>
+              My recent capstone research combines <strong>gradient-boosted trees (XGBoost)</strong>
+              with <strong>temporal deep learning (LSTM, RNN, 1D CNN)</strong>, logit-space stacking,
+              and a deterministic <strong>4-agent LangGraph system</strong> backed by TreeSHAP and
+              Integrated Gradients for transparent risk analysis.
+            </p>
+
+            <div class="pillars-grid">
+              <div class="pillar">
+                <div class="pillar-icon">01 / MODELING</div>
+                <h4>Tabular &amp; Temporal ML</h4>
+                <p>Feature engineering, leak-free CV splits, boosting ensembles, and PyTorch/Keras sequence models.</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">02 / TRUST</div>
+                <h4>Calibration &amp; XAI</h4>
+                <p>ECE, Brier scores, TreeSHAP, Integrated Gradients, occlusion checks, and honest evaluation labels.</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">03 / AGENTS</div>
+                <h4>Agentic AI Workflows</h4>
+                <p>Deterministic LangGraph orchestration with fail-closed schema validation and self-verifying reports.</p>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">04 / DEPLOY</div>
+                <h4>Full-Stack ML Delivery</h4>
+                <p>Decoupled FastAPI REST backends, interactive Streamlit/Plotly dashboards, and automated pytest suites.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card profile-card reveal">
+            <div class="profile-head">
+              <div class="avatar-monogram" aria-hidden="true">SY</div>
+              <div>
+                <div class="profile-name">Shreeyash</div>
+                <div class="profile-role">Data Science Undergraduate</div>
+              </div>
+            </div>
+
+            <ul class="meta-list">
+              <li><span class="label">Degree</span><span class="val">B.Tech, Data Science</span></li>
+              <li><span class="label">Location</span><span class="val">India (Open to Remote)</span></li>
+              <li><span class="label">Focus</span><span class="val">ML · DL · XAI · Agents</span></li>
+              <li><span class="label">Graduation</span><span class="val">2027 (Expected)</span></li>
+              <li><span class="label">Languages</span><span class="val">Python, SQL, C++, JS</span></li>
+              <li><span class="label">Status</span><span class="val" style="color:var(--accent-bright)">Seeking Internships</span></li>
+            </ul>
+
+            <a href="#contact" class="btn btn-secondary" style="width:100%">
+              Let&rsquo;s Connect &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Flagship Research Case Study Spotlight
+         ====================================================================== -->
+    <section class="section" id="flagship">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Flagship Capstone Research</span>
+          <h2 class="section-title">Featured Study</h2>
+          <p class="section-desc">From raw irregular longitudinal ICU records to a decoupled, explainable full-stack prototype with verified benchmarks.</p>
+        </div>
+
+        <article class="spotlight-card reveal">
+          <div class="spotlight-badge-row">
+            <span class="badge badge-accent">Flagship Project</span>
+            <span class="badge badge-sky">Healthcare AI · Non-Clinical Research</span>
+            <span class="badge badge-amber">LangGraph + XAI</span>
+          </div>
+
+          <div class="spotlight-grid">
+            <div>
+              <h3 class="spotlight-title">Agentic AI-Assisted ICU Mortality Risk Prediction (First 48 Hours)</h3>
+              <p class="spotlight-desc">
+                Academic B.Tech research prototype built on the <strong>PhysioNet / CinC Challenge 2012</strong>
+                dataset. Combines <strong>504 engineered tabular features</strong> (XGBoost) with
+                <strong>48&times;74 temporal tensors</strong> (LSTM, Simple RNN, 1D CNN) via logit-space stacking,
+                wrapped inside a deterministic 4-agent LangGraph pipeline and deployed as a FastAPI + Streamlit app.
+              </p>
+
+              <!-- 4-Agent LangGraph Architecture Flow -->
+              <div class="agent-flow" aria-label="4-agent LangGraph architecture pipeline">
+                <div class="agent-node">
+                  <div class="agent-step">AGENT 01</div>
+                  <div class="agent-name">Data Quality</div>
+                  <div class="agent-sub">Schema &amp; fail-closed bounds gate</div>
+                </div>
+                <div class="agent-node">
+                  <div class="agent-step">AGENT 02</div>
+                  <div class="agent-name">Prediction</div>
+                  <div class="agent-sub">XGB + LSTM + Stack inference</div>
+                </div>
+                <div class="agent-node">
+                  <div class="agent-step">AGENT 03</div>
+                  <div class="agent-name">Explanation</div>
+                  <div class="agent-sub">TreeSHAP, 32-step IG &amp; Occlusion</div>
+                </div>
+                <div class="agent-node">
+                  <div class="agent-step">AGENT 04</div>
+                  <div class="agent-name">Report</div>
+                  <div class="agent-sub">Self-verifying JSON/MD &amp; PDF</div>
+                </div>
+              </div>
+
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">XGBoost</span>
+                <span class="tag">Keras 3 / PyTorch</span>
+                <span class="tag">LangGraph</span>
+                <span class="tag">TreeSHAP</span>
+                <span class="tag">Integrated Gradients</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Streamlit</span>
+                <span class="tag">Plotly</span>
+                <span class="tag">ReportLab</span>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+                <button type="button" class="btn btn-primary btn-sm" data-modal-project="icu">
+                  Read Full Technical Case Study &rarr;
+                </button>
+                <a href="resume.html" class="btn btn-ghost btn-sm">See Resume Entry</a>
+              </div>
+            </div>
+
+            <!-- Interactive Model Benchmark Bar Chart -->
+            <div class="benchmark-panel">
+              <div class="benchmark-head">
+                <span class="benchmark-title">Phase 5/6 Benchmark (n=2,400)</span>
+                <div class="metric-tabs" role="tablist" aria-label="Select evaluation metric">
+                  <button type="button" class="metric-tab active" data-metric="auroc" role="tab" aria-selected="true">AUROC</button>
+                  <button type="button" class="metric-tab" data-metric="auprc" role="tab" aria-selected="false">AUPRC</button>
+                  <button type="button" class="metric-tab" data-metric="f1" role="tab" aria-selected="false">F1</button>
+                  <button type="button" class="metric-tab" data-metric="ece" role="tab" aria-selected="false">ECE&darr;</button>
+                </div>
+              </div>
+
+              <div class="bench-bars" id="bench-bars">
+                <!-- Populated dynamically by script.js -->
+              </div>
+
+              <p class="bench-note" id="bench-note">
+                <strong>Evaluation integrity:</strong> Because the n=2,400 test split was first evaluated in Phase 5, Phase 6 stacking comparisons are labeled <code>EXPLORATORY_PHASE5_TEST_SET</code>. Research prototype only&mdash;not clinically validated.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Selected Projects Grid (Filterable)
+         ====================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header split reveal">
+          <div>
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 class="section-title">Data Science &amp; ML Projects</h2>
+            <p class="section-desc">Curated academic and personal builds spanning forecasting, NLP/RAG, analytics, and ML engineering.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all">All (5)</button>
+            <button type="button" class="filter-btn" data-filter="ml">ML &amp; DL</button>
+            <button type="button" class="filter-btn" data-filter="nlp">NLP &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="analytics">Analytics</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="ml">
+            <div class="project-visual v-emerald">
+              <span class="project-metric-pill">WAPE 11.4% &darr;</span>
+              <span class="project-category-label">Time Series · Forecasting</span>
+              <svg width="110" height="68" viewBox="0 0 110 68" fill="none" aria-hidden="true">
+                <path d="M4 54 L22 44 L40 48 L58 26 L76 32 L94 14 L108 19" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 54 L22 44 L40 48 L58 26 L76 32 L94 14 L108 19 L108 68 L4 68 Z" fill="rgba(16,185,129,0.16)"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Multi-Horizon Retail Demand Forecaster</h3>
+              <p class="project-summary">
+                Hierarchical SKU-store demand forecasting combining lag/calendar features, LightGBM, and Prophet with rolling-origin backtesting and stockout cost simulation.
+              </p>
+              <div class="tag-list">
+                <span class="tag">LightGBM</span>
+                <span class="tag">Prophet</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Streamlit</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="text-link" data-modal-project="demand">View Details <span>&rarr;</span></button>
+                <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="nlp">
+            <div class="project-visual v-sky">
+              <span class="project-metric-pill">Recall@5: 0.91</span>
+              <span class="project-category-label">NLP · RAG Pipeline</span>
+              <svg width="110" height="68" viewBox="0 0 110 68" fill="none" aria-hidden="true">
+                <circle cx="24" cy="40" r="8" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="58" cy="22" r="8" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="88" cy="46" r="8" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="31" y1="36" x2="51" y2="26" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 3"/>
+                <line x1="65" y1="26" x2="81" y2="41" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">FinDoc Citation-Grounded RAG Assistant</h3>
+              <p class="project-summary">
+                Semantic retrieval engine over earnings filings using hybrid BM25 + FAISS vector search, sentence-transformer embeddings, and strict source-chunk citation checks.
+              </p>
+              <div class="tag-list">
+                <span class="tag">FAISS</span>
+                <span class="tag">SentenceTransformers</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">NLP</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="text-link" data-modal-project="findoc">View Details <span>&rarr;</span></button>
+                <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="ml">
+            <div class="project-visual v-amber">
+              <span class="project-metric-pill">PR-AUC: 0.78</span>
+              <span class="project-category-label">Classification · XAI</span>
+              <svg width="110" height="68" viewBox="0 0 110 68" fill="none" aria-hidden="true">
+                <rect x="12" y="34" width="14" height="34" rx="3" fill="rgba(245,158,11,0.35)"/>
+                <rect x="34" y="18" width="14" height="50" rx="3" fill="rgba(245,158,11,0.55)"/>
+                <rect x="56" y="28" width="14" height="40" rx="3" fill="rgba(245,158,11,0.4)"/>
+                <rect x="78" y="10" width="14" height="58" rx="3" fill="rgba(245,158,11,0.8)"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Customer Churn &amp; Uplift Modeler</h3>
+              <p class="project-summary">
+                End-to-end telecom retention pipeline using CatBoost, focal threshold tuning, SHAP cohort drivers, and profit-curve optimization for targeted outreach budgets.
+              </p>
+              <div class="tag-list">
+                <span class="tag">CatBoost</span>
+                <span class="tag">SHAP</span>
+                <span class="tag">Scikit-Learn</span>
+                <span class="tag">Optuna</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="text-link" data-modal-project="churn">View Details <span>&rarr;</span></button>
+                <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">2025</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal" data-category="analytics">
+            <div class="project-visual v-sky">
+              <span class="project-metric-pill">42 Cities Tracked</span>
+              <span class="project-category-label">Geospatial · Analytics</span>
+              <svg width="110" height="68" viewBox="0 0 110 68" fill="none" aria-hidden="true">
+                <circle cx="38" cy="40" r="20" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+                <circle cx="38" cy="40" r="10" fill="rgba(56,189,248,0.35)"/>
+                <circle cx="78" cy="28" r="16" stroke="rgba(16,185,129,0.5)" stroke-width="1.5"/>
+                <circle cx="78" cy="28" r="7" fill="rgba(16,185,129,0.45)"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Urban Air Quality Spatiotemporal Atlas</h3>
+              <p class="project-summary">
+                Interactive PM2.5/AQI analytics platform comparing seasonal trends, meteorological correlations, and station-level anomaly alerts using SQL and Plotly maps.
+              </p>
+              <div class="tag-list">
+                <span class="tag">SQL</span>
+                <span class="tag">GeoPandas</span>
+                <span class="tag">Plotly</span>
+                <span class="tag">EDA</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="text-link" data-modal-project="aqi">View Details <span>&rarr;</span></button>
+                <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">2025</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card reveal" data-category="ml">
+            <div class="project-visual v-emerald">
+              <span class="project-metric-pill">&lt;18ms Latency</span>
+              <span class="project-category-label">MLOps · Anomaly Detection</span>
+              <svg width="110" height="68" viewBox="0 0 110 68" fill="none" aria-hidden="true">
+                <path d="M4 46 H28 L38 42 L48 12 L58 54 L68 44 H106" stroke="#34d399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="48" cy="12" r="4" fill="#f59e0b"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Streaming Telemetry Anomaly Service</h3>
+              <p class="project-summary">
+                Lightweight FastAPI microservice combining Isolation Forest and rolling z-score detectors with Docker packaging, Pydantic contracts, and automated pytest CI checks.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Isolation Forest</span>
+                <span class="tag">Docker</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Pytest</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="text-link" data-modal-project="anomaly">View Details <span>&rarr;</span></button>
+                <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">2025</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Skills Matrix (Tabbed Interactive)
+         ====================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Technical Toolkit</span>
+          <h2 class="section-title">Skills &amp; Stack</h2>
+          <p class="section-desc">Core competencies organized by workflow stage&mdash;from exploratory statistics to deployed AI systems.</p>
+        </div>
+
+        <div class="skills-tabs reveal" role="tablist" aria-label="Skill categories">
+          <button type="button" class="skill-tab active" data-skill-tab="ml" role="tab" aria-selected="true">ML &amp; Deep Learning</button>
+          <button type="button" class="skill-tab" data-skill-tab="stats" role="tab" aria-selected="false">Data Science &amp; Stats</button>
+          <button type="button" class="skill-tab" data-skill-tab="xai" role="tab" aria-selected="false">Agentic AI &amp; XAI</button>
+          <button type="button" class="skill-tab" data-skill-tab="eng" role="tab" aria-selected="false">Engineering &amp; Tools</button>
+        </div>
+
+        <!-- Tab 1: ML & DL -->
+        <div class="skill-panel active" id="panel-ml" role="tabpanel">
+          <div class="card skill-bar-list">
+            <div class="skill-bar-item">
+              <div class="top"><span>Python &amp; Scientific Stack</span><span class="pct">94%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Gradient Boosting (XGBoost, LightGBM, CatBoost)</span><span class="pct">91%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:91%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Sequence Deep Learning (LSTM, RNN, 1D CNN)</span><span class="pct">85%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Stacking Ensembles &amp; Threshold Optimization</span><span class="pct">89%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:89%"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="font-family:var(--font-display);margin-bottom:0.35rem">Libraries &amp; Frameworks</h4>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Hands-on tooling used across capstone &amp; coursework projects.</p>
+            <div class="tool-chips">
+              <span class="tool-chip">PyTorch</span>
+              <span class="tool-chip">Keras 3</span>
+              <span class="tool-chip">Scikit-Learn</span>
+              <span class="tool-chip">XGBoost</span>
+              <span class="tool-chip">LightGBM</span>
+              <span class="tool-chip">CatBoost</span>
+              <span class="tool-chip">Optuna</span>
+              <span class="tool-chip">Prophet</span>
+              <span class="tool-chip">FAISS</span>
+              <span class="tool-chip">SentenceTransformers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Data Science & Stats -->
+        <div class="skill-panel" id="panel-stats" role="tabpanel">
+          <div class="card skill-bar-list">
+            <div class="skill-bar-item">
+              <div class="top"><span>Exploratory Data Analysis &amp; Feature Engineering</span><span class="pct">93%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:93%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Probability, Hypothesis Testing &amp; Regression</span><span class="pct">88%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Calibration (ECE, Brier, Reliability Curves)</span><span class="pct">87%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:87%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>SQL Querying &amp; Relational Modeling</span><span class="pct">86%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:86%"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="font-family:var(--font-display);margin-bottom:0.35rem">Analytics &amp; Visualization</h4>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Communicating uncertainty and insights clearly to technical &amp; non-technical audiences.</p>
+            <div class="tool-chips">
+              <span class="tool-chip">Pandas</span>
+              <span class="tool-chip">NumPy</span>
+              <span class="tool-chip">SciPy</span>
+              <span class="tool-chip">Statsmodels</span>
+              <span class="tool-chip">Plotly</span>
+              <span class="tool-chip">Matplotlib</span>
+              <span class="tool-chip">Seaborn</span>
+              <span class="tool-chip">PostgreSQL</span>
+              <span class="tool-chip">GeoPandas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Agentic AI & XAI -->
+        <div class="skill-panel" id="panel-xai" role="tabpanel">
+          <div class="card skill-bar-list">
+            <div class="skill-bar-item">
+              <div class="top"><span>Explainable AI (TreeSHAP, Integrated Gradients)</span><span class="pct">88%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Deterministic Multi-Agent Orchestration (LangGraph)</span><span class="pct">84%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:84%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Retrieval-Augmented Generation &amp; Citation Checks</span><span class="pct">82%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:82%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Fail-Closed Validation &amp; Audit Logging</span><span class="pct">86%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:86%"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="font-family:var(--font-display);margin-bottom:0.35rem">Interpretability &amp; Agent Stack</h4>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Building AI workflows that cite evidence, quantify attribution, and fail safely.</p>
+            <div class="tool-chips">
+              <span class="tool-chip">LangGraph</span>
+              <span class="tool-chip">SHAP / TreeSHAP</span>
+              <span class="tool-chip">Integrated Gradients</span>
+              <span class="tool-chip">Occlusion Sensitivity</span>
+              <span class="tool-chip">Pydantic</span>
+              <span class="tool-chip">RAG Evaluation</span>
+              <span class="tool-chip">Logit Attribution</span>
+              <span class="tool-chip">ReportLab PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Engineering & Tools -->
+        <div class="skill-panel" id="panel-eng" role="tabpanel">
+          <div class="card skill-bar-list">
+            <div class="skill-bar-item">
+              <div class="top"><span>FastAPI REST Services &amp; OpenAPI Design</span><span class="pct">86%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:86%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Interactive Web Apps (Streamlit, HTML/CSS/JS)</span><span class="pct">85%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Automated Testing (Pytest, MockTransport)</span><span class="pct">81%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:81%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="top"><span>Git, Docker &amp; Cloud Deployment</span><span class="pct">80%</span></div>
+              <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="font-family:var(--font-display);margin-bottom:0.35rem">Development Environment</h4>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Clean separation of training artifacts, API contracts, and frontend apps.</p>
+            <div class="tool-chips">
+              <span class="tool-chip">Git &amp; GitHub</span>
+              <span class="tool-chip">FastAPI</span>
+              <span class="tool-chip">Uvicorn</span>
+              <span class="tool-chip">Streamlit</span>
+              <span class="tool-chip">Docker</span>
+              <span class="tool-chip">Pytest</span>
+              <span class="tool-chip">Render</span>
+              <span class="tool-chip">Jupyter / VS Code</span>
+              <span class="tool-chip">Linux CLI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Experience Timeline
+         ====================================================================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Experience &amp; Leadership</span>
+          <h2 class="section-title">Journey So Far</h2>
+          <p class="section-desc">Research milestones, applied internships, and peer community contributions.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="timeline-head">
+                <h3 class="timeline-role">Capstone Research Lead — Healthcare ML &amp; Agentic AI</h3>
+                <span class="timeline-date">2026 &ndash; Present</span>
+              </div>
+              <div class="timeline-org">B.Tech Data Science Program · Academic Prototype</div>
+              <ul class="timeline-bullets">
+                <li>Architected a 9-phase reproducible pipeline on PhysioNet CinC 2012 (12,000 ICU stays), engineering 504 tabular features alongside 48&times;74 temporal tensors.</li>
+                <li>Trained and benchmarked XGBoost, LSTM, Simple RNN, and 1D CNN models, reaching <strong>0.90296 AUROC</strong>, <strong>0.62524 AUPRC</strong>, and <strong>0.01840 ECE</strong> with logit-space stacking.</li>
+                <li>Built a deterministic 4-agent LangGraph workflow with live TreeSHAP, 32-step Integrated Gradients, occlusion verification, and decoupled FastAPI + Streamlit web deployment (~1.66 MB runtime payload).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="timeline-head">
+                <h3 class="timeline-role">Data Science Intern (Sample Role — Customize)</h3>
+                <span class="timeline-date">Summer 2026</span>
+              </div>
+              <div class="timeline-org">Analytics &amp; Decision Intelligence Team · Remote</div>
+              <ul class="timeline-bullets">
+                <li>Designed automated SQL + Python ETL checks reducing weekly reporting prep time by ~40% across stakeholder dashboards.</li>
+                <li>Prototyped gradient-boosted baseline models and cross-validated error analyses to guide feature collection priorities.</li>
+                <li>Presented model trade-offs, calibration diagnostics, and actionable recommendations to product leads in bi-weekly reviews.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="timeline-head">
+                <h3 class="timeline-role">Peer Mentor — Python, SQL &amp; Machine Learning Club</h3>
+                <span class="timeline-date">2025 &ndash; 2026</span>
+              </div>
+              <div class="timeline-org">University Data Science Society</div>
+              <ul class="timeline-bullets">
+                <li>Led hands-on workshops on Pandas data wrangling, leak-free train/validation splits, and Git collaboration for 60+ undergraduates.</li>
+                <li>Coached student hackathon teams on rapid prototyping, evaluation metrics, and clear storytelling with Plotly.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Education & Certifications
+         ====================================================================== -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Academic Foundation</span>
+          <h2 class="section-title">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="card reveal">
+            <span class="badge badge-accent" style="margin-bottom:0.9rem">Undergraduate Degree</span>
+            <h3 class="degree-title">Bachelor of Technology (B.Tech) in Data Science</h3>
+            <div class="degree-meta">Your University Name · 2023 &ndash; 2027 · CGPA: 8.8 / 10.0 (Editable)</div>
+            <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:1.1rem">
+              Focusing on statistical learning theory, deep neural architectures, scalable database systems, and responsible AI engineering.
+            </p>
+            <div style="font-family:var(--font-mono);font-size:0.73rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem">
+              Relevant Coursework
+            </div>
+            <div class="tag-list" style="margin-bottom:0">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Probability &amp; Statistics</span>
+              <span class="tag">Linear Algebra</span>
+              <span class="tag">Data Structures &amp; Algorithms</span>
+              <span class="tag">Database Management (SQL)</span>
+              <span class="tag">Natural Language Processing</span>
+              <span class="tag">Big Data Analytics</span>
+              <span class="tag">Data Visualization</span>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3 style="font-family:var(--font-display);font-size:1.18rem;margin-bottom:1rem">Certifications &amp; Highlights</h3>
+            <div class="cert-list">
+              <div class="cert-item">
+                <div>
+                  <div class="cert-title">Machine Learning Specialization</div>
+                  <div class="cert-issuer">DeepLearning.AI / Stanford Online (Sample)</div>
+                </div>
+                <span class="cert-year">2025</span>
+              </div>
+              <div class="cert-item">
+                <div>
+                  <div class="cert-title">Deep Learning Specialization</div>
+                  <div class="cert-issuer">Coursera · Neural Networks &amp; Sequence Models</div>
+                </div>
+                <span class="cert-year">2025</span>
+              </div>
+              <div class="cert-item">
+                <div>
+                  <div class="cert-title">SQL (Intermediate) &amp; Python</div>
+                  <div class="cert-issuer">HackerRank Verified Skill Badge (Sample)</div>
+                </div>
+                <span class="cert-year">2024</span>
+              </div>
+              <div class="cert-item">
+                <div>
+                  <div class="cert-title">Campus Data-thon Finalist</div>
+                  <div class="cert-issuer">Top 5 · Predictive Modeling Track (Sample)</div>
+                </div>
+                <span class="cert-year">2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Contact Section
+         ====================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let&rsquo;s build something meaningful.</h2>
+          <p class="section-desc">
+            Available for Data Science, Machine Learning, and AI Engineering internships, research collaborations, and full-time graduate discussions.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card reveal">
+            <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:1rem">Direct Channels</h3>
+
+            <div class="contact-method">
+              <div>
+                <div class="cm-label">Email</div>
+                <div class="cm-val">shreeyash.datascience@gmail.com</div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-contact" data-email="shreeyash.datascience@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-method">
+              <div>
+                <div class="cm-label">GitHub</div>
+                <div class="cm-val">github.com/shreeyash-ds</div>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/shreeyash-ds" target="_blank" rel="noopener">Visit &nearr;</a>
+            </div>
+
+            <div class="contact-method">
+              <div>
+                <div class="cm-label">LinkedIn</div>
+                <div class="cm-val">linkedin.com/in/shreeyash-ds</div>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="https://linkedin.com/in/shreeyash-ds" target="_blank" rel="noopener">Connect &nearr;</a>
+            </div>
+
+            <div class="contact-method" style="margin-bottom:1.2rem">
+              <div>
+                <div class="cm-label">Location &amp; Timezone</div>
+                <div class="cm-val">India · IST (UTC+5:30)</div>
+              </div>
+              <span class="badge badge-accent">Remote Ready</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.7rem">
+              <a href="resume.html" class="btn btn-primary btn-sm">Open One-Page Resume</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print Portfolio PDF</button>
+            </div>
+          </div>
+
+          <div class="card contact-form-card reveal">
+            <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:0.4rem">Send a Message</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1.2rem">
+              Static site form: validates your message and opens your mail client with everything pre-filled.
+            </p>
+            <form class="form-grid" id="contact-form" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="cf-name">Your Name</label>
+                  <input id="cf-name" name="name" type="text" placeholder="Jane Doe" required />
+                </div>
+                <div class="field">
+                  <label for="cf-email">Email Address</label>
+                  <input id="cf-email" name="email" type="email" placeholder="jane@company.com" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-subject">Subject</label>
+                <input id="cf-subject" name="subject" type="text" placeholder="Data Science Internship / Collaboration" required />
+              </div>
+              <div class="field">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" placeholder="Hi Shreeyash, I saw your portfolio and wanted to connect about..." required></textarea>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem">
+                <button type="submit" class="btn btn-primary">
+                  Compose Email &rarr;
+                </button>
+                <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="year">2026</span> <strong>Shreeyash</strong> · Data Science Portfolio &amp; Resume.</div>
+      <div class="mono" style="font-size:0.76rem">Pure HTML · CSS · JS &middot; Zero Build Step</div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Project Case-Study Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
