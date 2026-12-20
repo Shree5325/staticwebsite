@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #f5f5f5; color: #111; }
+    .card { background: #fff; border: 1px solid #ddd; padding: 2rem; width: 100%; max-width: 340px; }
+    h1 { margin: 0 0 1.25rem; font-size: 1.4rem; }
+    label { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.6rem; margin-bottom: 1rem; border: 1px solid #222; }
+    button { width: 100%; padding: 0.65rem; background: #111; color: #fff; border: none; cursor: pointer; font-size: 0.95rem; }
+    button.secondary { background: #fff; color: #111; border: 1px solid #111; margin-top: 0.5rem; }
+    #msg { margin-top: 1rem; font-size: 0.9rem; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sign in</h1>
+    <form id="authForm">
+      <label for="username">Username</label>
+      <input id="username" type="text" required autocomplete="username" />
+      <label for="password">Password</label>
+      <input id="password" type="password" required minlength="6" autocomplete="current-password" />
+      <button type="submit" id="loginBtn">Login</button>
+      <button type="button" class="secondary" id="registerBtn">Create account</button>
+    </form>
+    <div id="msg"></div>
+  </div>
+  <script>
+    const msg = document.getElementById('msg');
+    const getCreds = () => ({
+      username: document.getElementById('username').value,
+      password: document.getElementById('password').value
+    });
+    async function submit(endpoint) {
+      msg.textContent = 'Working...';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(getCreds())
+        });
+        const data = await res.json();
+        msg.textContent = data.message || data.error || 'Done.';
+        if (res.ok && endpoint === '/api/login') window.location.href = '/';
+      } catch {
+        msg.textContent = 'Network error. Please try again.';
+      }
+    }
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      submit('/api/login');
+    });
+    document.getElementById('registerBtn').addEventListener('click', () => submit('/api/register'));
+  </script>
+</body>
+</html>
